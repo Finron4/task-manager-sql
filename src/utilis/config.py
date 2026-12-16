@@ -1,0 +1,7 @@
+HASH_ALGORITHM = "sha256"
+SALT_LENGTH = 16
+HASH_SEPARATOR = ":"
+
+MIN_USERNAME_LENGTH = 4
+MIN_PASSWORD_LENGTH = 8
+ALLOWED_STATUSES = ("all", "done", "active", "overdue")
