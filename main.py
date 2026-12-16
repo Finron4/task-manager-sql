@@ -30,9 +30,9 @@ async def start():
     await user_storage.connect()
     print("DB connected")
     try:
-        manager = TaskManager(storage)
+        task_manager = TaskManager(storage)
         user_manager = UserManager(user_storage)
-        await main(manager, user_manager)
+        await main(task_manager, user_manager)
     finally:
         await storage.disconnect()
         await user_storage.disconnect()

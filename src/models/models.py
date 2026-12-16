@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, date
 from src.models.tasks_exceptions import InvalidDeadlineError
 from src.models.enums import TaskPriority
+from src.utilis.config import text_validate
 
 def now_str() -> str:
     return datetime.now().strftime("%Y-%m-%d")
@@ -49,18 +50,3 @@ class TaskItem:
             datetime.strptime(deadline, "%Y-%m-%d")
         except ValueError:
             raise InvalidDeadlineError()
-
-
-def text_validate(string: str) -> bool:
-    """ФУНКЦИЯ ДЛЯ ВАЛИДАЦИИ ТЕКСТА"""
-    if not isinstance(string, str) or not string.strip():
-        return False
-    return True
-
-def num_validate(number: int) -> bool:
-    """ФУНКЦИЯ ДЛЯ ВАЛИДАЦИИ ID / ЧИСЕЛ"""
-    if not isinstance(number, int) or isinstance(number, (float, bool)):
-        return False
-    if number <= 0:
-        return False
-    return True

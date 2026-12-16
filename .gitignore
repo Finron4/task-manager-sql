@@ -4,4 +4,5 @@ __pycache__/
 *.py[cod]
 data/*.json
 data/*.csv
+src/inactive/
 .env

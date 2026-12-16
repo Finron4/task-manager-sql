@@ -1,4 +1,5 @@
-from src.models import TaskItem, text_validate
+from src.models import TaskItem
+from src.utilis.config import text_validate
 from src.user.user_stats import UserStats
 from src.models.tasks_exceptions import EmptyTitleError, TaskNotFoundError, PermissionDeniedError
 from src.storage.db_storage import AsyncTaskStorage
