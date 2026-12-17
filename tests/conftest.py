@@ -45,10 +45,10 @@ class FakeStorageAsync(AsyncTaskStorage):
         return len(idx_delete_tasks)
 
     async def delete_completed_tasks(self, user_id: str) -> int:
-        idx_delete_tasks = [task_id for task_id, task in self.tasks.items() if task.user_id == user_id and task.done]
-        for task_id in idx_delete_tasks:
+        idx_to_delete_tasks = [task_id for task_id, task in self.tasks.items() if task.user_id == user_id and task.done]
+        for task_id in idx_to_delete_tasks:
             del self.tasks[task_id]
-        return len(self.tasks)
+        return len(idx_to_delete_tasks)
 
 @pytest.fixture()
 def task_manager() -> TaskManager:

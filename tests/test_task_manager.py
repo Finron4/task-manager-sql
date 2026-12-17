@@ -1,3 +1,4 @@
+from src.user.user_stats import UserStats
 from models import TaskPriority
 from src.models.tasks_exceptions import PermissionDeniedError, InvalidDeadlineError, TaskNotFoundError, EmptyTitleError
 from tasks_manager import TaskManager
@@ -159,3 +160,78 @@ async def test_delete_task_negative(task_manager: TaskManager, user_id: str, use
 
 
 
+@pytest.mark.parametrize(
+    "user_id",
+    ["1"])
+async def test_delete_all_tasks_success(task_manager: TaskManager, user_id: str):
+    await task_manager.add_task("1", "Active 1")
+    await task_manager.add_task("1", "Active 2")
+    await task_manager.add_task("1", "Active 3")
+    await task_manager.add_task("2", "Other user task")
+
+    count = await task_manager.delete_all_tasks(user_id)
+    assert count == 3
+    assert len(await task_manager.get_user_tasks(user_id)) == 0
+    assert len(await task_manager.get_user_tasks("2")) == 1
+
+
+
+
+@pytest.mark.parametrize(
+    "user_id", ["1"])
+
+async def test_delete_all_completed_tasks_success(task_manager: TaskManager, user_id: str):
+    t1 = await task_manager.add_task("1", "Active 1")
+    t2 = await task_manager.add_task("1", "Active 2")
+    await task_manager.add_task("1", "Active 3")
+    await task_manager.toggle_status(t1.user_id, t1.id)
+    await task_manager.toggle_status(t2.user_id, t2.id)
+
+    count = await task_manager.delete_all_completed_tasks(user_id)
+    assert len(await task_manager.get_user_tasks(user_id)) == 1
+    assert count == 2
+
+
+@pytest.mark.parametrize(
+    "user_id, title",
+    [   ("1", "Active"),
+        ("1", "Pass")])
+
+async def test_search_by_title_success(task_manager: TaskManager, user_id: str, title: str):
+    await task_manager.add_task("1", "Active 1")
+    await task_manager.add_task("1", "Active 2")
+    await task_manager.add_task("1", "Pass Exam")
+    await task_manager.add_task("1", "Pass Homeworks")
+    attempt1 = await task_manager.search_by_title(user_id, title)
+    attempt2 = await task_manager.search_by_title(user_id, title)
+    assert len(attempt1) == 2
+    assert len(attempt2) == 2
+    assert await task_manager.search_by_title("1", "Nothing") == []
+
+
+@pytest.mark.parametrize(
+    "user_id, title, expected_error",
+    [("1", None, EmptyTitleError)])
+
+async def test_search_by_title_success(task_manager: TaskManager, user_id: str, title: str, expected_error):
+    await task_manager.add_task("1", "Active")
+    with pytest.raises(expected_error):
+        await task_manager.search_by_title(user_id, title)
+
+
+
+async def test_get_user_stats_empty(task_manager: TaskManager):
+    stats = await task_manager.get_user_stats("1")
+    assert stats == UserStats(total_tasks=0, done_tasks=0, active_tasks=0, overdue_tasks=0)
+
+
+
+async def test_get_user_stats_mixed(task_manager: TaskManager):
+    await task_manager.add_task("1", "Active")
+    task_done = await task_manager.add_task("1", "Done")
+    await task_manager.toggle_status(task_done.user_id, task_done.id)
+    await task_manager.add_task("1", "Overdue", deadline="2020-01-01")
+    await task_manager.add_task("2", "Other user task")
+
+    stats = await task_manager.get_user_stats("1")
+    assert stats == UserStats(total_tasks=3, done_tasks=1, active_tasks=2, overdue_tasks=1)
