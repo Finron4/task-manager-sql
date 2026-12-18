@@ -1,10 +1,14 @@
 import pytest
+from models.tasks_exceptions import UserAlreadyExistsError
 from src.models.task_model import TaskItem, now_str
 from src.models.enums import TaskPriority
 from src.storage.tasks_storage import AsyncTaskStorage
 from src.tasks_manager import TaskManager
 from src.storage.user_storage import UserRepository
-from datetime import date, timedelta
+from datetime import date
+from user.user_manager import UserManager
+from user.user_model import User
+
 
 class FakeStorageAsync(AsyncTaskStorage):
     def __init__(self):
@@ -53,16 +57,53 @@ class FakeStorageAsync(AsyncTaskStorage):
 
 
 class FakeUserStorage(UserRepository):
+    def __init__(self):
+        self.users: dict[int, User] = {}
+        self._key_user_id = 1
 
-    def connect(self):...
-    def disconnect(self):...
+    async def connect(self):...
+    async def disconnect(self):...
 
+    async def add_user(self, username, password_hash, user_id, telegram_id = None) -> User:
+        for user in self.users.values():
+            if user.username == username:
+                raise UserAlreadyExistsError()
+        user = User(username=username, password_hash=password_hash, user_id=user_id)
+        self.users[self._key_user_id] = user
+        self._key_user_id += 1
+        return user
+
+    async def find_user_by_id(self, user_id: str) -> User | None:
+        for user in self.users.values():
+            if user.user_id == user_id:
+                return user
+        return None
+
+    async def find_user_by_username(self, username: str) -> User | None:
+        for user in self.users.values():
+            if username.lower() == user.username.lower():
+                return user
+        return None
+
+    async def delete_user(self, user_id: str) -> User | None:
+        for idx, user in self.users.items():
+            if user.user_id == user_id:
+                del self.users[idx]
+                return user
+        return None
 
 
 @pytest.fixture()
 def task_manager() -> TaskManager:
     storage = FakeStorageAsync()
     manager = TaskManager(storage)
+    return manager
+
+
+@pytest.fixture()
+def user_manager() -> UserManager:
+    storage = FakeUserStorage()
+    manager = UserManager(storage)
     return manager
 
 

@@ -18,6 +18,7 @@ class UserManager:
         existing = await self.storage.find_user_by_username(username)
         if existing is not None:
             raise UserAlreadyExistsError("User already exists")
+        User.validate_username(username)
         User.validate_password(password)
         password_hash = PasswordHash.hash_password(password)
         user_id = GenerateID.generate_random_id()
@@ -25,6 +26,7 @@ class UserManager:
         return user
 
     async def login(self, username: str, password:str) -> User:
+        User.validate_username(username)
         user = await self.storage.find_user_by_username(username)
         if user is None:
             raise UserNotFound("User not found")

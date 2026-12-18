@@ -1,7 +1,7 @@
 from src.user.user_stats import UserStats
 from models import TaskPriority
 from src.models.tasks_exceptions import PermissionDeniedError, InvalidDeadlineError, TaskNotFoundError, EmptyTitleError
-from tasks_manager import TaskManager
+from src.tasks_manager import TaskManager
 import pytest
 from contextlib import nullcontext as does_not_raise
 
