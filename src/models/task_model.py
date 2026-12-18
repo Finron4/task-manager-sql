@@ -36,7 +36,7 @@ class TaskItem:
 
     @property
     def is_overdue(self) -> bool:
-        """геттер ПРОВЕРКА ПРОСРОЧЕНОСТИ"""
+        """ГЕТТЕР ПРОВЕРКА ПРОСРОЧЕННОСТИ"""
         if self.done or self.deadline is None:
             return False
         deadline_date = date.fromisoformat(self.deadline)

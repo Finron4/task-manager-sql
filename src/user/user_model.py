@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from src.utilis.id_generator import GenerateID
 from src.models.tasks_exceptions import InvalidUserNameError, PasswordError
-from src.utilis.config import MIN_PASSWORD_LENGTH, MIN_USERNAME_LENGTH
+from src.utilis.config import settings
 
 @dataclass
 class User:
@@ -18,7 +18,7 @@ class User:
     def validate_username(username: str) -> bool:
         if not isinstance(username, str) or not username.strip():
             raise InvalidUserNameError("Invalid username")
-        if len(username) < MIN_USERNAME_LENGTH:
+        if len(username) < settings.MIN_USERNAME_LENGTH:
             raise InvalidUserNameError("Name is too short")
         return True
 
@@ -26,6 +26,6 @@ class User:
     def validate_password(password: str) -> bool:
         if not isinstance(password, str) or not password.strip():
             raise PasswordError("Invalid password")
-        if len(password) < MIN_PASSWORD_LENGTH:
+        if len(password) < settings.MIN_PASSWORD_LENGTH:
             raise PasswordError("Password is too short")
         return True
