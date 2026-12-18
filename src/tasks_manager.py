@@ -2,9 +2,9 @@ from src.models import TaskItem
 from src.utilis.config import text_validate
 from src.user.user_stats import UserStats
 from src.models.tasks_exceptions import EmptyTitleError, TaskNotFoundError, PermissionDeniedError
-from src.storage.db_storage import AsyncTaskStorage
+from src.storage.tasks_storage import AsyncTaskStorage
 from src.models.enums import TaskPriority
-from src.utilis.config import ALLOWED_STATUSES
+from src.utilis.config import settings
 
 class TaskManager:
     def __init__(self, storage: AsyncTaskStorage) -> None:
@@ -24,7 +24,7 @@ class TaskManager:
         if not text_validate(status):
             raise EmptyTitleError("Status must be string format")
         status = status.lower().strip()
-        if status not in ALLOWED_STATUSES:
+        if status not in settings.ALLOWED_STATUSES:
             raise ValueError(f"Error: {status} is not allowed")
         user_tasks = await self.storage.get_tasks(user_id)
         match status:

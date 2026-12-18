@@ -1,6 +1,6 @@
 import asyncpg
 from abc import ABC, abstractmethod
-from src.user.user import User
+from src.user.user_model import User
 
 
 class UserRepository(ABC):

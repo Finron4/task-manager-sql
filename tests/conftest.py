@@ -1,9 +1,10 @@
 import pytest
-from src.models.models import TaskItem, now_str
+from src.models.task_model import TaskItem, now_str
 from src.models.enums import TaskPriority
-from src.storage.db_storage import AsyncTaskStorage
+from src.storage.tasks_storage import AsyncTaskStorage
 from src.tasks_manager import TaskManager
-
+from src.storage.user_storage import UserRepository
+from datetime import date, timedelta
 
 class FakeStorageAsync(AsyncTaskStorage):
     def __init__(self):
@@ -50,8 +51,27 @@ class FakeStorageAsync(AsyncTaskStorage):
             del self.tasks[task_id]
         return len(idx_to_delete_tasks)
 
+
+class FakeUserStorage(UserRepository):
+
+    def connect(self):...
+    def disconnect(self):...
+
+
+
 @pytest.fixture()
 def task_manager() -> TaskManager:
     storage = FakeStorageAsync()
     manager = TaskManager(storage)
     return manager
+
+
+@pytest.fixture()
+def sample_tasks() -> list[TaskItem]:
+    today = date.today().isoformat()
+    t1 = TaskItem(id=1, user_id="1", deadline="2021-01-10", title="title 1")
+    t2 = TaskItem(id=2, user_id="1", deadline="2027-01-10", title="title 2")
+    t3 = TaskItem(id=3, user_id="2", deadline="2022-01-10", done=True, title="title 3")
+    t4 = TaskItem(id=4, user_id="3", deadline=today, title="title 4")
+    t5 = TaskItem(id=5, user_id="4", title="title 5")
+    return [t1, t2, t3, t4, t5]

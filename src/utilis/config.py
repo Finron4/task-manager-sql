@@ -1,10 +1,18 @@
-HASH_ALGORITHM = "sha256"
-SALT_LENGTH = 16
-HASH_SEPARATOR = ":"
+import os
+from dataclasses import dataclass
+from dotenv import load_dotenv
 
-MIN_USERNAME_LENGTH = 4
-MIN_PASSWORD_LENGTH = 8
-ALLOWED_STATUSES = ("all", "done", "active", "overdue")
+load_dotenv()
+
+@dataclass(frozen=True)
+class Settings:
+    HASH_ALGORITHM: str = "sha256"
+    SALT_LENGTH: int = 16
+    HASH_SEPARATOR: str = ":"
+    MIN_USERNAME_LENGTH: int = 4
+    MIN_PASSWORD_LENGTH: int = 8
+    ALLOWED_STATUSES: tuple[str, ...] = ("all", "done", "active", "overdue")
+    DB_URL: str | None = os.getenv("DATABASE_URL")
 
 def text_validate(string: str) -> bool:
     """ФУНКЦИЯ ДЛЯ ВАЛИДАЦИИ ТЕКСТА"""
@@ -19,3 +27,5 @@ def num_validate(number: int) -> bool:
     if number <= 0:
         return False
     return True
+
+settings = Settings()

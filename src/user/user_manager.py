@@ -1,7 +1,8 @@
 from src.storage.user_storage import UserRepository
-from src.user.user import User
+from src.user.user_model import User
 from src.models.tasks_exceptions import UserNotFound, UserAlreadyExistsError, LoginError
 from src.utilis.password_hash import PasswordHash
+from src.utilis.id_generator import GenerateID
 
 class UserManager:
     def __init__(self, storage: UserRepository):
@@ -13,12 +14,13 @@ class UserManager:
             raise UserNotFound("User not found")
         return user
 
-    async def register_new_user(self, username: str, password: str, user_id: str, telegram_id = None) -> User:
+    async def register_new_user(self, username: str, password: str, telegram_id = None) -> User:
         existing = await self.storage.find_user_by_username(username)
         if existing is not None:
             raise UserAlreadyExistsError("User already exists")
         User.validate_password(password)
         password_hash = PasswordHash.hash_password(password)
+        user_id = GenerateID.generate_random_id()
         user = await self.storage.add_user(username, password_hash, user_id, telegram_id)
         return user
 

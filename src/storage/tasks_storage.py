@@ -1,6 +1,6 @@
 import asyncpg
 from abc import ABC, abstractmethod
-from src.models.models import TaskItem, now_str
+from src.models.task_model import TaskItem, now_str
 from src.models.enums import TaskPriority
 
 class AsyncTaskStorage(ABC):
