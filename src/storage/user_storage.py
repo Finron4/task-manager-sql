@@ -1,5 +1,6 @@
 import asyncpg
 from abc import ABC, abstractmethod
+from models.tasks_exceptions import UserAlreadyExistsError
 from src.user.user_model import User
 
 
@@ -55,12 +56,15 @@ class UserRepositorySql(UserRepository):
 
     async def add_user(self, username, password_hash, user_id, telegram_id) -> User:
         async with self.pool.acquire() as conn:
-            user = await conn.fetchrow(""" 
-                INSERT INTO users (user_id, username, password_hash, telegram_id)
-                VALUES ($1, $2, $3, $4)
-                RETURNING username, password_hash, user_id, telegram_id""",
-                user_id, username, password_hash, telegram_id)
-            return User(**dict(user))
+            try:
+                user = await conn.fetchrow(""" 
+                    INSERT INTO users (user_id, username, password_hash, telegram_id)
+                    VALUES ($1, $2, $3, $4)
+                    RETURNING username, password_hash, user_id, telegram_id""",
+                    user_id, username, password_hash, telegram_id)
+                return User(**dict(user))
+            except asyncpg.UniqueViolationError: # Перехватываем ошибку от бд и меняем на свою
+                raise UserAlreadyExistsError("User already exists")
 
     async def find_user_by_id(self, user_id: str) -> User | None:
         async with self.pool.acquire() as conn:

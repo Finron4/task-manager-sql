@@ -4,7 +4,7 @@ from src.tasks_manager import TaskManager
 from src.console import main
 from src.storage.user_storage import UserRepositorySql
 from src.user.user_manager import UserManager
-from src.utilis.config import Settings
+from src.utilis.config import settings
 
 """
 TODO LIST
@@ -14,10 +14,10 @@ FastAPI
 
 
 async def start():
-    if not Settings.DB_URL:
+    if not settings.DB_URL:
         raise RuntimeError("DATABASE_URL не задан в .env файле")
-    storage = PostgresSqlStorage(Settings.DB_URL)
-    user_storage = UserRepositorySql(Settings.DB_URL)
+    storage = PostgresSqlStorage(settings.DB_URL)
+    user_storage = UserRepositorySql(settings.DB_URL)
     await asyncio.gather(user_storage.connect(), storage.connect())
     print("DB connected")
     try:

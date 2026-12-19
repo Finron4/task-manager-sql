@@ -8,6 +8,10 @@ from src.storage.user_storage import UserRepository
 from datetime import date
 from user.user_manager import UserManager
 from user.user_model import User
+from src.storage.tasks_storage import PostgresSqlStorage
+from src.storage.user_storage import UserRepositorySql
+import os
+from dotenv import load_dotenv
 
 
 class FakeStorageAsync(AsyncTaskStorage):
@@ -116,3 +120,29 @@ def sample_tasks() -> list[TaskItem]:
     t4 = TaskItem(id=4, user_id="3", deadline=today, title="title 4")
     t5 = TaskItem(id=5, user_id="4", title="title 5")
     return [t1, t2, t3, t4, t5]
+
+
+load_dotenv()
+TEST_DB_DSN = os.getenv("TEST_DATABASE_URL")
+if not TEST_DB_DSN:
+    raise RuntimeError("TEST_DATABASE_URL is not set in .env")
+
+
+@pytest.fixture(scope="function")
+async def db_user_connection():
+    storage = UserRepositorySql(TEST_DB_DSN)
+    await storage.connect()
+    async with storage.pool.acquire() as conn:
+        await conn.execute("TRUNCATE TABLE users RESTART IDENTITY CASCADE;")
+    yield storage
+    await storage.disconnect()
+
+
+@pytest.fixture(scope="function")
+async def db_task_connection():
+    storage = PostgresSqlStorage(TEST_DB_DSN)
+    await storage.connect()
+    async with storage.pool.acquire() as conn:
+        await conn.execute("TRUNCATE TABLE tasks RESTART IDENTITY;")
+    yield storage
+    await storage.disconnect()

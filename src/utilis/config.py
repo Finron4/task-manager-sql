@@ -28,4 +28,6 @@ def num_validate(number: int) -> bool:
         return False
     return True
 
+if not Settings.DB_URL:
+    raise RuntimeError("DATABASE_URL is not set in .env")
 settings = Settings()
