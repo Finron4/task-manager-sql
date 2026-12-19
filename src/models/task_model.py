@@ -24,6 +24,8 @@ class TaskItem:
             raise ValueError("Incorrect readiness of task")
         if not text_validate(self.title):
             raise ValueError("Incorrect title format")
+        if not text_validate(self.user_id):
+            raise ValueError("Incorrect user id format")
         if not isinstance(self.created_at, str) or not self.created_at.strip():
             raise ValueError("Incorrect date format")
         if self.deadline is not None:
