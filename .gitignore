@@ -7,4 +7,3 @@ data/*.json
 data/*.csv
 src/inactive/
 .env
-.python-version
