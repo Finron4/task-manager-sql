@@ -29,7 +29,7 @@ class TaskItem:
         if not isinstance(self.created_at, str) or not self.created_at.strip():
             raise ValueError("Incorrect date format")
         if self.deadline is not None:
-            if not isinstance(self.deadline, str):
+            if not isinstance(self.deadline, str) or not self.deadline.strip():
                 raise InvalidDeadlineError()
             self.deadline = self.deadline.strip() or None
             if self.deadline is not None:

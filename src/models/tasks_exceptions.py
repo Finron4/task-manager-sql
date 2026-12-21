@@ -1,5 +1,4 @@
-class TaskError(Exception):
-    pass
+class TaskError(Exception):...
 
 class EmptyTitleError(TaskError):
     def __init__(self, message: str = "Title can not be empty") -> None:

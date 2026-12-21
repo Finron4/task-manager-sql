@@ -14,6 +14,12 @@ import os
 from dotenv import load_dotenv
 
 
+load_dotenv()
+TEST_DB_DSN = os.getenv("TEST_DATABASE_URL")
+if not TEST_DB_DSN:
+    raise RuntimeError("TEST_DATABASE_URL is not set in .env")
+
+
 class FakeStorageAsync(AsyncTaskStorage):
     def __init__(self):
         self.tasks: dict[int, TaskItem] = {}
@@ -97,21 +103,21 @@ class FakeUserStorage(UserRepository):
         return None
 
 
-@pytest.fixture()
+@pytest.fixture(scope="function")
 def task_manager() -> TaskManager:
     storage = FakeStorageAsync()
     manager = TaskManager(storage)
     return manager
 
 
-@pytest.fixture()
+@pytest.fixture(scope="function")
 def user_manager() -> UserManager:
     storage = FakeUserStorage()
     manager = UserManager(storage)
     return manager
 
 
-@pytest.fixture()
+@pytest.fixture(scope="function")
 def sample_tasks() -> list[TaskItem]:
     today = date.today().isoformat()
     t1 = TaskItem(id=1, user_id="1", deadline="2021-01-10", title="title 1")
@@ -120,12 +126,6 @@ def sample_tasks() -> list[TaskItem]:
     t4 = TaskItem(id=4, user_id="3", deadline=today, title="title 4")
     t5 = TaskItem(id=5, user_id="4", title="title 5")
     return [t1, t2, t3, t4, t5]
-
-
-load_dotenv()
-TEST_DB_DSN = os.getenv("TEST_DATABASE_URL")
-if not TEST_DB_DSN:
-    raise RuntimeError("TEST_DATABASE_URL is not set in .env")
 
 
 @pytest.fixture(scope="function")

@@ -2,7 +2,9 @@
 .idea/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 data/*.json
 data/*.csv
 src/inactive/
 .env
+.python-version
