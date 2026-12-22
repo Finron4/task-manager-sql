@@ -16,6 +16,10 @@ class InvalidDeadlineError(TaskError):
     def __init__(self, message: str = "Incorrect date") -> None:
         super().__init__(message)
 
+class InvalidStatusError(TaskError):
+    def __init__(self, message: str = "Invalid status") -> None:
+        super().__init__(message)
+
 class UserError(Exception):...
 class LoginError(UserError):...
 class PasswordError(UserError):...

@@ -1,7 +1,7 @@
 from src.models import TaskItem
 from src.utilis.config import text_validate
 from src.user.user_stats import UserStats
-from src.models.tasks_exceptions import EmptyTitleError, TaskNotFoundError, PermissionDeniedError
+from src.models.tasks_exceptions import EmptyTitleError, TaskNotFoundError, PermissionDeniedError, InvalidStatusError
 from src.storage.tasks_storage import AsyncTaskStorage
 from src.models.enums import TaskPriority
 from src.utilis.config import settings
@@ -25,7 +25,7 @@ class TaskManager:
             raise EmptyTitleError("Status must be string format")
         status = status.lower().strip()
         if status not in settings.ALLOWED_STATUSES:
-            raise ValueError(f"Error: {status} is not allowed")
+            raise InvalidStatusError(f"Error: {status} is not allowed")
         user_tasks = await self.storage.get_tasks(user_id)
         match status:
             case "all":
@@ -37,7 +37,7 @@ class TaskManager:
             case "overdue":
                 return [task for task in user_tasks if task.is_overdue]
             case _:
-                raise ValueError(f"Error: {status} is not allowed")
+                raise InvalidStatusError(f"Error: {status} is not allowed")
 
     async def add_task(self, user_id: str, title: str, deadline: str | None = None, priority: TaskPriority | str = TaskPriority.MEDIUM) -> TaskItem:
         """ДОБАВЛЕНИЕ ЗАДАЧИ + ЗАПИСЬ В ФАЙЛ"""
