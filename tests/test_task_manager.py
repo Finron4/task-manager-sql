@@ -1,6 +1,6 @@
 from src.user.user_stats import UserStats
 from src.models.enums import TaskPriority
-from src.models.tasks_exceptions import PermissionDeniedError, InvalidDeadlineError, TaskNotFoundError, EmptyTitleError
+from src.models.tasks_exceptions import PermissionDeniedError, InvalidDeadlineError, TaskNotFoundError, EmptyTitleError, InvalidStatusError
 from src.tasks_manager import TaskManager
 import pytest
 
@@ -57,7 +57,7 @@ class TestTaskManager:
 
     @pytest.mark.parametrize(
         "user_id, status, expected_error",
-        [   ("123", "nothing", ValueError),
+        [   ("123", "nothing", InvalidStatusError),
             ("123", "", EmptyTitleError),
             ("123", None, EmptyTitleError)])
 

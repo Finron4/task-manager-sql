@@ -49,6 +49,6 @@ class TaskItem:
         if not isinstance(deadline, str) or not deadline.strip():
             raise InvalidDeadlineError()
         try:
-            datetime.fromisoformat(deadline)
+            date.fromisoformat(deadline)
         except ValueError:
             raise InvalidDeadlineError()
