@@ -18,6 +18,7 @@ class User:
     def validate_username(username: str) -> bool:
         if not isinstance(username, str) or not username.strip():
             raise InvalidUserNameError("Invalid username")
+        username = username.strip()
         if len(username) < settings.MIN_USERNAME_LENGTH:
             raise InvalidUserNameError("Name is too short")
         return True

@@ -43,7 +43,7 @@ class AsyncTaskStorage(ABC):
         pass
 
 
-class PostgresSqlStorage(AsyncTaskStorage):
+class TaskRepositorySql(AsyncTaskStorage):
     def __init__(self, db_url: str) -> None:
         self.db_url = db_url
         self.pool = None

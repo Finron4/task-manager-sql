@@ -1,14 +1,14 @@
 import pytest
-from models.tasks_exceptions import UserAlreadyExistsError
+from src.models.tasks_exceptions import UserAlreadyExistsError
 from src.models.task_model import TaskItem, now_str
 from src.models.enums import TaskPriority
 from src.storage.tasks_storage import AsyncTaskStorage
 from src.tasks_manager import TaskManager
 from src.storage.user_storage import UserRepository
 from datetime import date
-from user.user_manager import UserManager
-from user.user_model import User
-from src.storage.tasks_storage import PostgresSqlStorage
+from src.user.user_manager import UserManager
+from src.user.user_model import User
+from src.storage.tasks_storage import TaskRepositorySql
 from src.storage.user_storage import UserRepositorySql
 import os
 from dotenv import load_dotenv
@@ -140,7 +140,7 @@ async def db_user_connection():
 
 @pytest.fixture(scope="function")
 async def db_task_connection():
-    storage = PostgresSqlStorage(TEST_DB_DSN)
+    storage = TaskRepositorySql(TEST_DB_DSN)
     await storage.connect()
     async with storage.pool.acquire() as conn:
         await conn.execute("TRUNCATE TABLE tasks RESTART IDENTITY;")

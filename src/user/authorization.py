@@ -1,6 +1,6 @@
 from src.models.tasks_exceptions import UserError
 from src.user.user_model import User
-from user.user_manager import UserManager
+from src.user.user_manager import UserManager
 
 def print_menu_auth():
     print(f"Authorization Menu\n")

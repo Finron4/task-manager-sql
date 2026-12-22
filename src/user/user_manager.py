@@ -15,6 +15,7 @@ class UserManager:
         return user
 
     async def register_new_user(self, username: str, password: str, telegram_id = None) -> User:
+        username = username.strip()
         existing = await self.storage.find_user_by_username(username)
         if existing is not None:
             raise UserAlreadyExistsError("User already exists")
@@ -27,6 +28,7 @@ class UserManager:
 
     async def login(self, username: str, password:str) -> User:
         User.validate_username(username)
+        username = username.strip()
         user = await self.storage.find_user_by_username(username)
         if user is None:
             raise UserNotFound("User not found")

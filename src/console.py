@@ -1,8 +1,8 @@
 from src.models.enums import TaskPriority
 from src.tasks_manager import TaskManager
 from src.models.tasks_exceptions import TaskError
-from user.authorization import authorization_menu
-from user.user_manager import UserManager
+from src.user.authorization import authorization_menu
+from src.user.user_manager import UserManager
 
 def print_menu(username: str) -> None:
     """МЕНЮ"""
@@ -84,7 +84,7 @@ async def main(manager: TaskManager, user_manager: UserManager) -> None:
                 case "4":
                     task_id = read_task_id("Enter task ID to edit: ")
                     new_title = input("Enter new task title: ")
-                    new_deadline = input("Enter new deadline (YYYY-MM-DD, optional): ").strip() or None
+                    new_deadline = input("Enter new deadline (YYYY-MM-DD, empty = remove): ").strip() or None
                     new_priority = input("Enter new priority (1-3, optional): ").strip()
                     match new_priority:
                         case "":

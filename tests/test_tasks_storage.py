@@ -1,5 +1,5 @@
 import pytest
-from models import TaskItem
+from src.models.task_model import TaskItem
 from src.models.enums import TaskPriority
 from asyncpg import NotNullViolationError, DataError
 from src.models.tasks_exceptions import InvalidDeadlineError

@@ -1,5 +1,5 @@
 import asyncio
-from src.storage.tasks_storage import PostgresSqlStorage
+from src.storage.tasks_storage import TaskRepositorySql
 from src.tasks_manager import TaskManager
 from src.console import main
 from src.storage.user_storage import UserRepositorySql
@@ -8,7 +8,6 @@ from src.utilis.config import settings
 
 """
 TODO LIST
-Telegram-бот 
 FastAPI
 """
 
@@ -16,7 +15,7 @@ FastAPI
 async def start():
     if not settings.DB_URL:
         raise RuntimeError("DATABASE_URL не задан в .env файле")
-    storage = PostgresSqlStorage(settings.DB_URL)
+    storage = TaskRepositorySql(settings.DB_URL)
     user_storage = UserRepositorySql(settings.DB_URL)
     await asyncio.gather(user_storage.connect(), storage.connect())
     print("DB connected")

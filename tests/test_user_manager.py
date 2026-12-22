@@ -1,6 +1,6 @@
 from contextlib import nullcontext as does_not_raise
 from src.models.tasks_exceptions import PasswordError, InvalidUserNameError, UserAlreadyExistsError, UserNotFound, LoginError
-from user.user_manager import UserManager
+from src.user.user_manager import UserManager
 import pytest
 
 class TestUserManager:

@@ -1,6 +1,6 @@
 import asyncpg
 from abc import ABC, abstractmethod
-from models.tasks_exceptions import UserAlreadyExistsError
+from src.models.tasks_exceptions import UserAlreadyExistsError
 from src.user.user_model import User
 
 

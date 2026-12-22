@@ -1,5 +1,5 @@
 import pytest
-from models.tasks_exceptions import UserAlreadyExistsError
+from src.models.tasks_exceptions import UserAlreadyExistsError
 
 class TestUserRepository:
 
