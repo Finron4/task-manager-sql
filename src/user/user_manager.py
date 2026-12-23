@@ -30,9 +30,7 @@ class UserManager:
         User.validate_username(username)
         username = username.strip()
         user = await self.storage.find_user_by_username(username)
-        if user is None:
-            raise UserNotFound("User not found")
-        if not PasswordHash.verify_password(password, user.password_hash):
+        if user is None or not PasswordHash.verify_password(password, user.password_hash):
             raise LoginError("Incorrect password or username")
         return user
 

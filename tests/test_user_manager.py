@@ -29,7 +29,7 @@ class TestUserManager:
             ("", "1234567890", pytest.raises(InvalidUserNameError)),
             ("", "", pytest.raises(InvalidUserNameError)),
             ("User2", "1234567890", does_not_raise()),
-            ("Finr", "1234567890", pytest.raises(UserNotFound)),
+            ("Finr", "1234567890", pytest.raises(LoginError)),
             ])
 
     async def test_login(self, user_manager: UserManager, username: str, password: str, expected):
